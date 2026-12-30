@@ -67,16 +67,20 @@
       <div class="feature">
         <h3>Killa Kong</h3>
         <p>Dead by Daylight meets Gorilla Tag in a movement-based Monster vs Survivor VR game.</p>
-        <div class="tours">
-          <figure>
-            <video controls playsinline preload="metadata" poster="assets/copper-county.jpg" aria-label="Killa Kong — Copper County map tour" src="assets/copper-county.mp4"></video>
-            <figcaption>Copper County</figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="metadata" poster="assets/abandoned-zoo.jpg" aria-label="Killa Kong — Abandoned Zoo map tour" src="assets/abandoned-zoo.mp4"></video>
-            <figcaption>Abandoned Zoo</figcaption>
-          </figure>
-        </div>
+        <video id="trailer" controls muted loop playsinline preload="metadata" poster="assets/killa-kong.jpg" aria-label="Killa Kong — 30-second gameplay trailer" src="assets/killa-kong.mp4"></video>
+        <details>
+          <summary>Watch the map tours</summary>
+          <div class="tours">
+            <figure>
+              <video controls playsinline preload="metadata" poster="assets/copper-county.jpg" aria-label="Killa Kong — Copper County map tour" src="assets/copper-county.mp4"></video>
+              <figcaption>Copper County</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="metadata" poster="assets/abandoned-zoo.jpg" aria-label="Killa Kong — Abandoned Zoo map tour" src="assets/abandoned-zoo.mp4"></video>
+              <figcaption>Abandoned Zoo</figcaption>
+            </figure>
+          </div>
+        </details>
         <a href="https://discord.gg/hs2hF2R5P3">Have ideas? Join our Discord <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -91,5 +95,21 @@
     </section>
   </main>
   <footer>© Hybrid Alpaca <a href="#top">Back to top ↑</a></footer>
+  <script>
+    const trailer = document.querySelector('#trailer')
+    const tours = document.querySelector('.feature details')
+    const videos = document.querySelectorAll('.feature video')
+    for (const video of videos) {
+      video.addEventListener('play', () => {
+        for (const other of videos) if (other !== video) other.pause()
+      })
+    }
+    tours.addEventListener('toggle', () => {
+      if (!tours.open) tours.querySelectorAll('video').forEach(video => video.pause())
+    })
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      trailer.play().catch(() => {}) // Native controls remain available if autoplay is blocked.
+    }
+  </script>
 </body>
 </html>

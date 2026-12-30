@@ -31,7 +31,10 @@ ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);te
 .accent,.solid{stroke:var(--red)}
 .solid{fill:var(--bg)}
 .feature{margin-top:32px}
-.tours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:26px 0 16px}
+#trailer{display:block;margin:24px 0 8px}
+.feature summary{cursor:pointer;padding:14px 0;width:fit-content}
+.feature summary::marker,.feature summary:hover{color:var(--red)}
+.tours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:8px 0 16px}
 figure{margin:0}
 figcaption{margin-top:10px}
 figcaption::before{content:"// ";color:var(--red)}
