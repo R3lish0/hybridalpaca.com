@@ -42,7 +42,7 @@ video{width:100%;aspect-ratio:16/9;border-radius:12px;background:black}
 h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.05em}
 p{font:550 19px/1.55 Nunito,sans-serif;color:#c2c7d0;margin:14px 0}
 .feature a{display:inline-block;color:#ff5870}
-.channels{margin:40px 0 56px;font-size:clamp(14px,2vw,20px)}
+.channels{grid-template-columns:repeat(4,1fr);margin:40px 0 56px;font-size:clamp(14px,2vw,20px)}
 .channels a{color:#ff6578}
 .channels li,.channels a{display:flex;align-items:center;justify-content:center;gap:12px}
 .channels svg{width:1.45em;fill:currentColor}
