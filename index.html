@@ -81,14 +81,14 @@
             </figure>
           </div>
         </details>
-        <a href="https://discord.gg/hs2hF2R5P3">Have ideas? Join our Discord <span aria-hidden="true">↗</span></a>
+        <a class="discord" href="https://discord.com/invite/gMhnajhk">Have ideas? Join our Discord <span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section id="socials">
       <h2>Socials</h2>
       <ul class="channels">
         <li><a href="https://www.youtube.com/@HybridAlpaca"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4Q1 4 1 8v8q0 4 4 4h14q4 0 4-4V8q0-4-4-4ZM10 8v8l6-4Z"/></svg>YouTube</a></li>
-        <li><a href="https://discord.gg/hs2hF2R5P3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 5l5-2 1 2h4l1-2 5 2q3 5 4 12l-6 4-2-3 2-1q-6 2-12 0l2 1-2 3-6-4Q1 10 4 5m4 5a2 2.4 0 1 0 .01 0m8 0a2 2.4 0 1 0 .01 0"/></svg>Discord</a></li>
+        <li><a class="discord" href="https://discord.com/invite/gMhnajhk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 5l5-2 1 2h4l1-2 5 2q3 5 4 12l-6 4-2-3 2-1q-6 2-12 0l2 1-2 3-6-4Q1 10 4 5m4 5a2 2.4 0 1 0 .01 0m8 0a2 2.4 0 1 0 .01 0"/></svg>Discord</a></li>
         <li><a href="https://x.com/hybridalpaca_"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h6l14 18h-6ZM5 4.5l12 15h2L7 4.5Z"/><path stroke="currentColor" stroke-width="2" d="m3 21 8-9m2-1 7-8"/></svg>X</a></li>
         <li><a href="https://www.tiktok.com/@hybridalpaca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2h4q.5 4.5 5 5v4q-3 0-5-1.6V16a6.5 6.5 0 1 1-6.5-6.5h.5v4h-.5A2.5 2.5 0 1 0 12 16Z"/></svg>TikTok</a></li>
       </ul>
@@ -110,6 +110,14 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       trailer.play().catch(() => {}) // Native controls remain available if autoplay is blocked.
     }
+    // Widget invites hide who made them but expire, so use the server's current one.
+    fetch('https://discord.com/api/guilds/1587603925639364740/widget.json')
+      .then(response => response.json())
+      .then(({ instant_invite: invite }) => {
+        if (!invite?.startsWith('https://discord.com/invite/')) return
+        document.querySelectorAll('a.discord').forEach(link => { link.href = invite })
+      })
+      .catch(() => {}) // The links in the page remain if Discord is unavailable.
   </script>
 </body>
 </html>
